@@ -1,0 +1,201 @@
+import React, { useEffect, useState } from 'react';
+import { LottieIllustration } from './LottieIllustration';
+
+interface LanguageItem {
+  name: string;
+  icon: string;
+}
+
+const LANGUAGES: LanguageItem[] = [
+  {
+    name: 'İNGİLİZCE',
+    icon: 'https://d35aaqx5ub95lt.cloudfront.net/vendor/bbe17e16aa4a106032d8e3521eaed13e.svg',
+  },
+  {
+    name: 'SATRANÇ',
+    icon: 'https://d35aaqx5ub95lt.cloudfront.net/vendor/c8bad7c09aaf7bc29ddddc50808adb54.svg',
+  },
+  {
+    name: 'İSPANYOLCA',
+    icon: 'https://d35aaqx5ub95lt.cloudfront.net/vendor/59a90a2cedd48b751a8fd22014768fd7.svg',
+  },
+  {
+    name: 'FRANSIZCA',
+    icon: 'https://d35aaqx5ub95lt.cloudfront.net/vendor/482fda142ee4abd728ebf4ccce5d3307.svg',
+  },
+  {
+    name: 'ALMANCA',
+    icon: 'https://d35aaqx5ub95lt.cloudfront.net/vendor/c71db846ffab7e0a74bc6971e34ad82e.svg',
+  },
+  {
+    name: 'İTALYANCA',
+    icon: 'https://d35aaqx5ub95lt.cloudfront.net/vendor/635a09df9323279d39934a991edd4510.svg',
+  },
+  {
+    name: 'PORTEKİZCE',
+    icon: 'https://d35aaqx5ub95lt.cloudfront.net/vendor/27d253ae1272917fc9f4a79459aacd53.svg',
+  },
+];
+
+export const HeaderHero: React.FC = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const preventNav = (e: React.MouseEvent) => {
+    e.preventDefault();
+  };
+
+  return (
+    <header className="flex flex-col min-h-[100svh] overflow-hidden pt-[70px] bg-white">
+      {/* Top Fixed Bar */}
+      <div
+        className={`fixed top-0 left-0 w-full z-20 bg-white border-b-2 transition-colors duration-300 ${
+          scrolled ? 'border-[#E5E5E5]' : 'border-transparent'
+        }`}
+      >
+        <nav className="flex items-center justify-center lg:justify-between h-[70px] px-[15px] md:px-[40px] lg:px-0 max-w-[988px] mx-auto w-full">
+          <a
+            href="#top"
+            onClick={preventNav}
+            aria-label="Duolingo"
+            className="inline-flex items-center focus:outline-none"
+          >
+            <img
+              src="https://d35aaqx5ub95lt.cloudfront.net/images/splash/f92d5f2f7d56636846861c458c0d0b6c.svg"
+              alt="Duolingo"
+              className="w-[161px] h-[38px] md:w-[179px] md:h-[42px]"
+            />
+          </a>
+
+          <div className="hidden lg:block">
+            <button
+              type="button"
+              onClick={preventNav}
+              className="flex items-center whitespace-nowrap text-[#AFAFAF] hover:brightness-90 active:translate-y-[1px] transition-all text-[15px] font-bold tracking-[0.8px] uppercase cursor-pointer bg-transparent border-0 p-0"
+            >
+              <span>SİTE DİLİ: TÜRKÇE</span>
+              <img
+                src="https://d35aaqx5ub95lt.cloudfront.net/images/splash/c6eae48dd48246c89e415b89f9e55282.svg"
+                alt=""
+                className="w-[14px] h-[14px] ml-[8px]"
+              />
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      {/* Hero Center Content */}
+      <div className="flex flex-col flex-grow items-center justify-center px-[15px] pt-[10px] pb-[20px] md:px-[40px] md:pt-[16px] md:pb-[48px] lg:flex-row lg:justify-end lg:gap-[80px] lg:py-[48px] lg:px-0 lg:w-[988px] lg:mx-auto">
+        {/* Hero Character Illustration */}
+        <div className="flex items-end justify-center relative lg:mr-[-65px]">
+          <LottieIllustration
+            lottieUrl="https://d35aaqx5ub95lt.cloudfront.net/lottie/splash/50bda50231c0bce1584e982cebfe8f33.json"
+            placeholderSrc="https://d35aaqx5ub95lt.cloudfront.net/images/splash/lottie/56afa7d9803ab5e57d99b4e4e0cd8932.png"
+            loopSegment={[130, 290]}
+            className="aspect-square w-full max-w-[273px] md:max-w-none md:w-[424px] leading-none"
+          />
+        </div>
+
+        {/* Hero Heading & 3D CTA Buttons */}
+        <div className="flex flex-col items-center flex-1 md:flex-initial">
+          <h1 className="text-[#4B4B4B] text-[32px] font-bold leading-[40px] text-center max-w-[345px] mt-[10px] md:mt-[16px] md:max-w-[480px] lg:mt-0 lg:w-[480px] m-0">
+            Dil, satranç ve daha fazlasını öğrenmenin en eğlenceli yolu!
+          </h1>
+
+          <div className="flex flex-col gap-[12px] mt-[20px] md:mt-[40px] w-full max-w-[330px]">
+            <a
+              href="#register"
+              onClick={preventNav}
+              data-test="get-started-top"
+              className="btn-duo-green w-full"
+            >
+              <span className="truncate">BAŞLA</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={preventNav}
+              data-test="have-account"
+              className="btn-duo-outline w-full"
+            >
+              <span className="truncate">ZATEN HESABIM VAR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Horizontal Language Bar */}
+      <div className="flex items-center justify-center h-[80px] border-t-2 border-b-2 border-[#E5E5E5] px-[16px] md:px-[40px] bg-white">
+        <nav className="grid grid-cols-[min-content_1fr_min-content] items-center gap-[16px] md:gap-[24px] h-[74px] max-w-[1120px] w-full">
+          {/* Left Caret */}
+          <button
+            type="button"
+            onClick={preventNav}
+            aria-label="Önceki diller"
+            className="text-[#AFAFAF] hover:text-[#777777] active:scale-95 transition-transform cursor-pointer bg-transparent border-0 p-0 flex items-center justify-center"
+          >
+            <svg className="w-[14px] h-[14px]" fill="none" viewBox="0 0 16 16">
+              <path
+                d="M10 2L4 8L10 14"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+              />
+            </svg>
+          </button>
+
+          {/* Languages List */}
+          <div className="overflow-hidden">
+            <ul className="flex items-center justify-between gap-[16px] lg:gap-[8px] m-0 p-0 list-none">
+              {LANGUAGES.map((lang) => (
+                <li key={lang.name} className="flex-shrink-0">
+                  <a
+                    href="#course"
+                    onClick={preventNav}
+                    className="flex items-center justify-center text-[#777777] hover:text-[#4B4B4B] transition-colors no-underline group"
+                  >
+                    <img
+                      src={lang.icon}
+                      alt=""
+                      className="mr-[10px] flex-shrink-0"
+                      style={{ width: '36px', height: '27.7714px' }}
+                    />
+                    <span className="text-[15px] font-bold tracking-[0.8px] uppercase whitespace-nowrap">
+                      {lang.name}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right Caret */}
+          <button
+            type="button"
+            onClick={preventNav}
+            aria-label="Sonraki diller"
+            className="text-[#AFAFAF] hover:text-[#777777] active:scale-95 transition-transform cursor-pointer bg-transparent border-0 p-0 flex items-center justify-center"
+          >
+            <svg className="w-[14px] h-[14px]" fill="none" viewBox="0 0 16 16">
+              <path
+                d="M6 2L12 8L6 14"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+              />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  );
+};

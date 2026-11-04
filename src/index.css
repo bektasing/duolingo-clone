@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'duolingo-sans';
+  src: url('/fonts/duolingo-sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'duolingo-sans';
+  src: url('/fonts/duolingo-sans-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'feather';
+  src: url('/fonts/feather-bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'duolingo-sans', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #4b4b4b;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.font-feather {
+  font-family: 'feather', 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+.font-duo {
+  font-family: 'duolingo-sans', 'Nunito', sans-serif;
+}
+
+/* 1. Solid Green 3D Duolingo Button (#58CC02 bg, #58A700 4px bottom lip) */
+.btn-duo-green {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 0 4px 0;
+  background: none;
+  color: #ffffff;
+  font-family: 'duolingo-sans', 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 18px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  z-index: 0;
+  transition: filter 0.2s, transform 0.1s;
+}
+
+.btn-duo-green::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #58cc02;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #58a700;
+  z-index: -1;
+  transition: box-shadow 0.1s, background-color 0.2s;
+}
+
+.btn-duo-green:hover {
+  filter: brightness(1.1);
+}
+
+.btn-duo-green:active {
+  transform: translateY(4px) translateZ(0);
+}
+
+.btn-duo-green:active::before {
+  box-shadow: none;
+}
+
+/* 2. Outlined White 3D Duolingo Button (#FFFFFF bg, #E5E5E5 2px border + 2px bottom shadow) */
+.btn-duo-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 2px 2px 4px 2px;
+  background: none;
+  color: #1cb0f6;
+  font-family: 'duolingo-sans', 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 18px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  z-index: 0;
+  transition: filter 0.2s, transform 0.1s;
+}
+
+.btn-duo-outline::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  bottom: -2px;
+  left: -2px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 #e5e5e5;
+  z-index: -1;
+  transition: box-shadow 0.1s;
+}
+
+.btn-duo-outline:hover {
+  filter: brightness(0.9);
+}
+
+.btn-duo-outline:active {
+  transform: translateY(2px) translateZ(0);
+}
+
+.btn-duo-outline:active::before {
+  box-shadow: none;
+}
+
+/* 3. App Store / Google Play 3D White Button */
+.btn-duo-store {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9.5px 14px;
+  border-radius: 12px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 2px 2px 4px 2px;
+  background: none;
+  color: #4b4b4b;
+  font-family: 'duolingo-sans', 'Nunito', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  z-index: 0;
+  transition: filter 0.2s, transform 0.1s;
+}
+
+.btn-duo-store::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  bottom: -2px;
+  left: -2px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 #e5e5e5;
+  z-index: -1;
+  transition: box-shadow 0.1s;
+}
+
+.btn-duo-store:hover {
+  filter: brightness(0.9);
+}
+
+.btn-duo-store:active {
+  transform: translateY(2px) translateZ(0);
+}
+
+.btn-duo-store:active::before {
+  box-shadow: none;
+}
+
+/* 4. Super Duolingo White 3D Button (#FFFFFF bg, rgba(255,255,255,0.5) 4px lip, #000437 text) */
+.btn-duo-super {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 0 4px 0;
+  background: none;
+  color: #000437;
+  font-family: 'duolingo-sans', 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 18px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  z-index: 0;
+  transition: filter 0.2s, transform 0.1s;
+}
+
+.btn-duo-super::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 rgba(255, 255, 255, 0.5);
+  z-index: -1;
+  transition: box-shadow 0.1s;
+}
+
+.btn-duo-super:hover {
+  filter: brightness(0.9);
+}
+
+.btn-duo-super:active {
+  transform: translateY(4px) translateZ(0);
+}
+
+.btn-duo-super:active::before {
+  box-shadow: none;
+}
