@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { LanguageSelectScreen } from './components/LanguageSelectScreen';
 import { LevelSelectScreen } from './components/LevelSelectScreen';
 import { LearningPathScreen } from './components/LearningPathScreen';
+import { LessonSessionScreen } from './components/LessonSessionScreen';
 import { AVAILABLE_LANGUAGES, AppScreen, LanguageOption, LevelChoice } from './types/flow';
 
 export function App() {
@@ -16,6 +17,8 @@ export function App() {
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageOption | null>(null);
   const [levelChoice, setLevelChoice] = useState<LevelChoice>('beginner');
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
+  const [userHearts, setUserHearts] = useState<number>(5);
+  const [userXp, setUserXp] = useState<number>(0);
 
   const handleStart = () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -56,12 +59,21 @@ export function App() {
   };
 
   const handleStartLesson = (lessonId: string) => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
     setActiveLessonId(lessonId);
-    console.log('onStartLesson tetiklendi:', {
-      lessonId,
-      language: selectedLanguage?.name,
-      levelChoice,
-    });
+    setCurrentScreen('lesson');
+  };
+
+  const handleExitLesson = () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setCurrentScreen('learning-path');
+  };
+
+  const handleCompleteLesson = (remainingHearts: number, earnedXp: number) => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setUserHearts(remainingHearts);
+    setUserXp((prev) => prev + earnedXp);
+    setCurrentScreen('learning-path');
   };
 
   return (
@@ -105,9 +117,21 @@ export function App() {
         <LearningPathScreen
           selectedLanguage={selectedLanguage}
           levelChoice={levelChoice}
+          userHearts={userHearts}
+          userXp={userXp}
           onStartLesson={handleStartLesson}
           onChangeLanguage={handleBackToLanguages}
           onReturnToHome={handleBackToLanding}
+        />
+      )}
+
+      {currentScreen === 'lesson' && selectedLanguage && (
+        <LessonSessionScreen
+          key={activeLessonId || 'lesson-1'}
+          selectedLanguage={selectedLanguage}
+          initialHearts={userHearts}
+          onExit={handleExitLesson}
+          onComplete={handleCompleteLesson}
         />
       )}
     </div>

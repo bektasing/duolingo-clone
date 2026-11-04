@@ -4,6 +4,8 @@ import { LanguageOption, LevelChoice } from '../types/flow';
 interface LearningPathScreenProps {
   selectedLanguage: LanguageOption;
   levelChoice: LevelChoice;
+  userHearts?: number;
+  userXp?: number;
   onStartLesson: (lessonId: string) => void;
   onChangeLanguage: () => void;
   onReturnToHome: () => void;
@@ -81,6 +83,8 @@ const UNIT_1_NODES: PathNode[] = [
 export const LearningPathScreen: React.FC<LearningPathScreenProps> = ({
   selectedLanguage,
   levelChoice,
+  userHearts = 5,
+  userXp = 0,
   onStartLesson,
   onChangeLanguage,
   onReturnToHome,
@@ -316,7 +320,7 @@ export const LearningPathScreen: React.FC<LearningPathScreenProps> = ({
           />
           <circle cx="9.5" cy="8.5" r="2" fill="#FF7878" />
         </svg>
-        <span className="font-extrabold text-[16px] text-[#FF4B4B]">5</span>
+        <span className="font-extrabold text-[16px] text-[#FF4B4B]">{userHearts}</span>
       </div>
     </div>
   );
@@ -742,10 +746,15 @@ export const LearningPathScreen: React.FC<LearningPathScreenProps> = ({
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-[6px]">
                     <span className="font-bold text-[15px] text-[#4B4B4B]">10 XP kazan</span>
-                    <span className="font-extrabold text-[13px] text-[#AFAFAF]">0 / 10</span>
+                    <span className="font-extrabold text-[13px] text-[#AFAFAF]">
+                      {Math.min(10, userXp)} / 10
+                    </span>
                   </div>
                   <div className="w-full h-[14px] bg-[#E5E5E5] rounded-full overflow-hidden">
-                    <div className="w-[8%] h-full bg-[#FFC800] rounded-full" />
+                    <div
+                      className="h-full bg-[#FFC800] rounded-full transition-all duration-500"
+                      style={{ width: `${Math.max(8, Math.min(100, (userXp / 10) * 100))}%` }}
+                    />
                   </div>
                 </div>
 

@@ -81,4 +81,9 @@ export const AVAILABLE_LANGUAGES: LanguageOption[] = [
 
 export type LevelChoice = 'beginner' | 'test';
 
-export type AppScreen = 'landing' | 'language-select' | 'level-select' | 'learning-path';
+export type AppScreen =
+  | 'landing'
+  | 'language-select'
+  | 'level-select'
+  | 'learning-path'
+  | 'lesson';
