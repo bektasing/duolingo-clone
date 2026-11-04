@@ -26,10 +26,8 @@ export const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
   selectedLanguage,
   onBack,
   onComplete,
-  onReturnToHome,
 }) => {
   const [selectedOption, setSelectedOption] = useState<LevelChoice | null>(null);
-  const [completedState, setCompletedState] = useState<LevelChoice | null>(null);
 
   const getQuestionText = () => {
     const dative = DATIVE_LANGUAGE_NAMES[selectedLanguage.id] || `${selectedLanguage.name} diline`;
@@ -38,7 +36,6 @@ export const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
 
   const handleContinue = () => {
     if (!selectedOption) return;
-    setCompletedState(selectedOption);
     onComplete(selectedOption);
   };
 
@@ -70,7 +67,7 @@ export const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
             <div className="w-full bg-[#E5E5E5] h-[16px] rounded-full overflow-hidden relative">
               <div
                 className="bg-[#58CC02] h-full rounded-full transition-all duration-500 relative"
-                style={{ width: completedState ? '100%' : '50%' }}
+                style={{ width: selectedOption ? '85%' : '50%' }}
               >
                 {/* Shiny highlight */}
                 <div className="absolute top-[3px] left-[6px] right-[6px] h-[4px] bg-white/30 rounded-full" />
@@ -299,61 +296,6 @@ export const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
           </button>
         </div>
       </footer>
-
-      {/* Completed State Confirmation Modal */}
-      {completedState && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-[16px] backdrop-blur-[2px]">
-          <div className="bg-white rounded-[24px] border-2 border-[#E5E5E5] border-b-4 max-w-[460px] w-full p-[28px] md:p-[36px] flex flex-col items-center text-center shadow-2xl relative">
-            {/* Header Icon */}
-            <div className="w-[84px] h-[84px] mb-[20px] flex items-center justify-center">
-              {completedState === 'beginner' ? (
-                <div className="w-[80px] h-[80px] bg-[#EAFADC] rounded-full flex items-center justify-center border-4 border-[#58CC02]">
-                  <span className="text-[40px]">🌱</span>
-                </div>
-              ) : (
-                <div className="w-[80px] h-[80px] bg-[#E5F6FD] rounded-full flex items-center justify-center border-4 border-[#1CB0F6]">
-                  <span className="text-[40px]">🧭</span>
-                </div>
-              )}
-            </div>
-
-            {/* Modal Heading */}
-            <h2 className="font-feather text-[#4B4B4B] text-[24px] md:text-[28px] leading-[1.2] mb-[12px]">
-              {completedState === 'beginner'
-                ? 'Harika bir başlangıç!'
-                : `${selectedLanguage.name} Seviye Testi`}
-            </h2>
-
-            {/* Modal Description */}
-            <p className="text-[#777777] text-[15px] md:text-[16px] font-semibold leading-[1.4] mb-[28px]">
-              {completedState === 'beginner'
-                ? `${selectedLanguage.name} öğrenme yolun sıfırdan hazırlandı. İlk üniteye hemen başlayabilirsin!`
-                : `Seviyeni en doğru şekilde tespit etmek için 5 dakikalık kısa bir test hazırlandı. Sana en uygun üniteden başlayalım!`}
-            </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col gap-[12px] w-full">
-              <button
-                type="button"
-                onClick={onReturnToHome}
-                className={completedState === 'beginner' ? 'btn-duo-green w-full' : 'btn-duo-blue w-full'}
-              >
-                <span>
-                  {completedState === 'beginner' ? 'İLK DERSE BAŞLA' : 'TESTE BAŞLA'}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onReturnToHome}
-                className="btn-duo-outline w-full"
-              >
-                <span>ANASAYFAYA DÖN</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

@@ -8,11 +8,14 @@ import { BottomCtaSection } from './components/BottomCtaSection';
 import { Footer } from './components/Footer';
 import { LanguageSelectScreen } from './components/LanguageSelectScreen';
 import { LevelSelectScreen } from './components/LevelSelectScreen';
+import { LearningPathScreen } from './components/LearningPathScreen';
 import { AVAILABLE_LANGUAGES, AppScreen, LanguageOption, LevelChoice } from './types/flow';
 
 export function App() {
   const [currentScreen, setCurrentScreen] = useState<AppScreen>('landing');
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageOption | null>(null);
+  const [levelChoice, setLevelChoice] = useState<LevelChoice>('beginner');
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
 
   const handleStart = () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -47,7 +50,18 @@ export function App() {
   };
 
   const handleLevelComplete = (choice: LevelChoice) => {
-    console.log(`User selected ${choice} for ${selectedLanguage?.name}`);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setLevelChoice(choice);
+    setCurrentScreen('learning-path');
+  };
+
+  const handleStartLesson = (lessonId: string) => {
+    setActiveLessonId(lessonId);
+    console.log('onStartLesson tetiklendi:', {
+      lessonId,
+      language: selectedLanguage?.name,
+      levelChoice,
+    });
   };
 
   return (
@@ -83,6 +97,16 @@ export function App() {
           selectedLanguage={selectedLanguage}
           onBack={handleBackToLanguages}
           onComplete={handleLevelComplete}
+          onReturnToHome={handleBackToLanding}
+        />
+      )}
+
+      {currentScreen === 'learning-path' && selectedLanguage && (
+        <LearningPathScreen
+          selectedLanguage={selectedLanguage}
+          levelChoice={levelChoice}
+          onStartLesson={handleStartLesson}
+          onChangeLanguage={handleBackToLanguages}
           onReturnToHome={handleBackToLanding}
         />
       )}
