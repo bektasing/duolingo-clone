@@ -37,7 +37,15 @@ const LANGUAGES: LanguageItem[] = [
   },
 ];
 
-export const HeaderHero: React.FC = () => {
+interface HeaderHeroProps {
+  onStart?: () => void;
+  onSelectLanguage?: (langName: string) => void;
+}
+
+export const HeaderHero: React.FC<HeaderHeroProps> = ({
+  onStart,
+  onSelectLanguage,
+}) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -110,14 +118,14 @@ export const HeaderHero: React.FC = () => {
           </h1>
 
           <div className="flex flex-col gap-[12px] mt-[20px] md:mt-[40px] w-full max-w-[330px]">
-            <a
-              href="#register"
-              onClick={preventNav}
+            <button
+              type="button"
+              onClick={() => onStart?.()}
               data-test="get-started-top"
               className="btn-duo-green w-full"
             >
               <span className="truncate">BAŞLA</span>
-            </a>
+            </button>
 
             <button
               type="button"
@@ -157,10 +165,10 @@ export const HeaderHero: React.FC = () => {
             <ul className="flex items-center justify-between gap-[16px] lg:gap-[8px] m-0 p-0 list-none">
               {LANGUAGES.map((lang) => (
                 <li key={lang.name} className="flex-shrink-0">
-                  <a
-                    href="#course"
-                    onClick={preventNav}
-                    className="flex items-center justify-center text-[#777777] hover:text-[#4B4B4B] transition-colors no-underline group"
+                  <button
+                    type="button"
+                    onClick={() => onSelectLanguage?.(lang.name)}
+                    className="flex items-center justify-center text-[#777777] hover:text-[#4B4B4B] transition-colors no-underline group bg-transparent border-0 p-0 cursor-pointer"
                   >
                     <img
                       src={lang.icon}
@@ -171,7 +179,7 @@ export const HeaderHero: React.FC = () => {
                     <span className="text-[15px] font-bold tracking-[0.8px] uppercase whitespace-nowrap">
                       {lang.name}
                     </span>
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>

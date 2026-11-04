@@ -1,7 +1,13 @@
 import React from 'react';
 import { LottieIllustration } from './LottieIllustration';
 
-export const BottomCtaSection: React.FC = () => {
+interface BottomCtaSectionProps {
+  onStart?: () => void;
+}
+
+export const BottomCtaSection: React.FC<BottomCtaSectionProps> = ({
+  onStart,
+}) => {
   const preventNav = (e: React.MouseEvent) => {
     e.preventDefault();
   };
@@ -19,13 +25,13 @@ export const BottomCtaSection: React.FC = () => {
             duolingo ile bir dil öğren
           </h1>
 
-          <a
-            href="#register-bottom"
-            onClick={preventNav}
+          <button
+            type="button"
+            onClick={() => onStart?.()}
             className="btn-duo-green max-w-[330px] min-w-0 w-full"
           >
             <span className="truncate">BAŞLA</span>
-          </a>
+          </button>
         </div>
 
         {/* Bottom Phone, Floating Items & Green Wave Transition */}
