@@ -85,8 +85,17 @@ const UNIT_1_NODES: PathNode[] = [
   },
 ];
 
-const FOOTER_LINKS_ROW_1 = ['HAKKINDA', 'MAĞAZA', 'VERİM', 'KARİYER'];
-const FOOTER_LINKS_ROW_2 = ['YATIRIMCILAR', 'ŞARTLAR', 'GİZLİLİK'];
+const FOOTER_LINKS_ROW_1 = [
+  { label: 'HAKKINDA', href: 'https://about.duolingo.com' },
+  { label: 'MAĞAZA', href: 'https://store.duolingo.com/' },
+  { label: 'VERİM', href: 'https://tr.duolingo.com/efficacy' },
+  { label: 'KARİYER', href: 'https://careers.duolingo.com' },
+];
+const FOOTER_LINKS_ROW_2 = [
+  { label: 'YATIRIMCILAR', href: 'https://investors.duolingo.com' },
+  { label: 'ŞARTLAR', href: 'https://tr.duolingo.com/terms' },
+  { label: 'GİZLİLİK', href: 'https://tr.duolingo.com/privacy' },
+];
 
 export const LearningPathScreen: React.FC<LearningPathScreenProps> = ({
   selectedLanguage,
@@ -673,24 +682,22 @@ export const LearningPathScreen: React.FC<LearningPathScreenProps> = ({
               <div className="flex flex-wrap items-center justify-center gap-x-[20px] gap-y-[6px]">
                 {FOOTER_LINKS_ROW_1.map((link) => (
                   <a
-                    key={link}
-                    href={`#${link.toLowerCase()}`}
-                    onClick={(e) => e.preventDefault()}
-                    className="text-[#52656D] hover:text-[#778994] font-extrabold text-[13px] tracking-[0.6px] uppercase no-underline transition-colors"
+                    key={link.label}
+                    href={link.href}
+                    className="text-[#52656D] hover:text-[#778994] font-extrabold text-[13px] tracking-[0.6px] uppercase no-underline transition-colors cursor-pointer"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 ))}
               </div>
               <div className="flex flex-wrap items-center justify-center gap-x-[20px] gap-y-[6px]">
                 {FOOTER_LINKS_ROW_2.map((link) => (
                   <a
-                    key={link}
-                    href={`#${link.toLowerCase()}`}
-                    onClick={(e) => e.preventDefault()}
-                    className="text-[#52656D] hover:text-[#778994] font-extrabold text-[13px] tracking-[0.6px] uppercase no-underline transition-colors"
+                    key={link.label}
+                    href={link.href}
+                    className="text-[#52656D] hover:text-[#778994] font-extrabold text-[13px] tracking-[0.6px] uppercase no-underline transition-colors cursor-pointer"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 ))}
               </div>

@@ -2,10 +2,6 @@ import React from 'react';
 import { LottieIllustration } from './LottieIllustration';
 
 export const SuperDuolingoSection: React.FC = () => {
-  const preventNav = (e: React.MouseEvent) => {
-    e.preventDefault();
-  };
-
   return (
     <section className="bg-[#100F3E] w-full overflow-hidden">
       <div className="flex flex-col items-center justify-center min-h-[100vh] gap-[24px] pt-[48px] px-[15px] pb-[96px] md:gap-[40px] md:pt-[64px] md:px-0 md:pb-[152px] lg:flex-row lg:justify-end lg:py-[185px] lg:w-[988px] lg:mx-auto xl:justify-center xl:w-auto">
@@ -37,13 +33,12 @@ export const SuperDuolingoSection: React.FC = () => {
             />
           </picture>
 
-          <button
-            type="button"
-            onClick={preventNav}
-            className="btn-duo-super max-w-[330px] w-full md:max-w-[605px] md:w-auto lg:max-w-[418px]"
+          <a
+            href="https://tr.duolingo.com/super"
+            className="btn-duo-super max-w-[330px] w-full md:max-w-[605px] md:w-auto lg:max-w-[418px] no-underline"
           >
             <span className="truncate">1 HAFTA ÜCRETSİZ DENE</span>
-          </button>
+          </a>
         </div>
       </div>
     </section>

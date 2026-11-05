@@ -2,10 +2,6 @@ import React from 'react';
 import { LottieIllustration } from './LottieIllustration';
 
 export const EnglishTestSection: React.FC = () => {
-  const preventNav = (e: React.MouseEvent) => {
-    e.preventDefault();
-  };
-
   return (
     <section className="flex flex-col gap-[96px] py-[96px] lg:gap-0 lg:overflow-hidden bg-white">
       <section className="flex flex-col items-center gap-[32px] px-[15px] md:px-0 lg:flex-row lg:gap-[101px] lg:mx-auto lg:w-[988px]">
@@ -22,8 +18,7 @@ export const EnglishTestSection: React.FC = () => {
           </p>
 
           <a
-            href="#englishtest"
-            onClick={preventNav}
+            href="https://englishtest.duolingo.com/tr"
             className="btn-duo-outline max-w-[330px] w-full mx-auto lg:mx-0"
           >
             <span className="truncate">İNGİLİZCENİ BELGELE</span>

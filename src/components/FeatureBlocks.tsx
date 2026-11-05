@@ -12,10 +12,6 @@ interface FeatureBlockData {
 }
 
 export const FeatureBlocks: React.FC = () => {
-  const preventNav = (e: React.MouseEvent) => {
-    e.preventDefault();
-  };
-
   const features: FeatureBlockData[] = [
     {
       id: 'free-fun-effective',
@@ -24,8 +20,7 @@ export const FeatureBlocks: React.FC = () => {
         <span>
           Duolingo ile öğrenmek hem eğlencelidir hem de{' '}
           <a
-            href="#efficacy"
-            onClick={preventNav}
+            href="https://tr.duolingo.com/efficacy"
             className="text-[#1CB0F6] font-bold hover:brightness-95 no-underline"
           >
             araştırmalarımız Duolingo&apos;nun işe yaradığını gösterir

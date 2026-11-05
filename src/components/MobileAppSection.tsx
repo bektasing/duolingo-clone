@@ -2,10 +2,6 @@ import React from 'react';
 import { LottieIllustration } from './LottieIllustration';
 
 export const MobileAppSection: React.FC = () => {
-  const preventNav = (e: React.MouseEvent) => {
-    e.preventDefault();
-  };
-
   return (
     <section className="flex items-center justify-center min-h-[100vh] overflow-hidden bg-white">
       <div className="flex flex-col items-center max-w-[1728px] w-full pt-[96px] px-[15px] pb-0 md:pt-[140px] md:px-0 lg:pt-[140px] lg:pb-[96px]">
@@ -18,8 +14,7 @@ export const MobileAppSection: React.FC = () => {
           <div className="flex flex-col gap-[16px] max-w-[330px] md:flex-row md:gap-[24px] md:justify-center md:max-w-none">
             {/* App Store Button */}
             <a
-              href="#app-store"
-              onClick={preventNav}
+              href="https://itunes.apple.com/tr/app/duolingo-learn-spanish-french/id570060128?mt=8&at=1010lwpr"
               className="btn-duo-store"
             >
               <span className="w-[34px] h-[34px] self-start flex-shrink-0 text-[#4B4B4B]">
@@ -45,8 +40,7 @@ export const MobileAppSection: React.FC = () => {
 
             {/* Google Play Button */}
             <a
-              href="#google-play"
-              onClick={preventNav}
+              href="https://play.google.com/store/apps/details?hl=tr&id=com.duolingo&referrer=utm_source%3Dduolingo.com%26utm_medium%3Dduolingo_web%26utm_content%3Ddownload_button%26utm_campaign%3Dsplash"
               className="btn-duo-store"
             >
               <span className="w-[34px] h-[34px] self-start flex-shrink-0 text-[#4B4B4B]">
